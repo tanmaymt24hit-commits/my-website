@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Daily Sales Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      margin: 0; padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .calculator {
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 320px;
+    }
+    h2 {
+      text-align: center;
+      color: #264653;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin: 10px 0 5px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #2a9d8f;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #21867a;
+    }
+    .result {
+      margin-top: 15px;
+      padding: 10px;
+      background: #e9f5f3;
+      border: 1px solid #2a9d8f;
+      border-radius: 5px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      color: #264653;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <h2>Daily Sales Calculator</h2>
+    <form onsubmit="calculateTotal(event)">
+      <label for="price">Price per Item (₹):</label>
+      <input type="number" id="price" required>
+
+      <label for="quantity">Quantity Sold:</label>
+      <input type="number" id="quantity" required>
+
+      <button type="submit">Calculate</button>
+    </form>
+
+    <div class="result" id="result">Total Sales: ₹0</div>
+  </div>
+
+  <script>
+    function calculateTotal(event) {
+      event.preventDefault(); // stops form refresh
+      let price = document.getElementById('price').value;
+      let quantity = document.getElementById('quantity').value;
+
+      let total = price * quantity;
+      document.getElementById('result').innerText = "Total Sales: ₹" + total;
+    }
+  </script>
+
+</body>
+</html>
+
